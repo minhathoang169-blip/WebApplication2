@@ -1,0 +1,28 @@
+﻿@model List<TodoApp.Models.Todo>
+
+<h2>DANH SÁCH CÔNG VIỆC</h2>
+
+<a href="/Todo/Create">Tạo mới công việc</a>
+
+<table border="1" cellpadding="8">
+    <tr>
+        <th>Mã</th>
+        <th>Tên công việc</th>
+        <th>Hoàn thành</th>
+        <th></th>
+    </tr>
+
+    @foreach (var t in Model)
+    {
+        <tr>
+            <td>@t.Id</td>
+            <td>@t.Title</td>
+            <td>@(t.IsDone ? "✔" : "✘")</td>
+            <td>
+                <a href="/Todo/Edit/@t.Id">Sửa</a> |
+                <a href="/Todo/Details/@t.Id">Chi tiết</a> |
+                <a href="/Todo/Delete/@t.Id">Xóa</a>
+            </td>
+        </tr>
+    }
+</table>

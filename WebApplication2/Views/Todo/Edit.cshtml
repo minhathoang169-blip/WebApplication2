@@ -1,0 +1,14 @@
+﻿@model TodoApp.Models.Todo
+
+<h2>Sửa</h2>
+
+<form method="post">
+    <input type="hidden" name="Id" value="@Model.Id" />
+
+    Tên: <input name="Title" value="@Model.Title" /><br />
+    Hoàn thành:
+    <input type="checkbox" name="IsDone" value="true"
+           @(Model.IsDone ? "checked" : "") /><br />
+
+    <button type="submit">Lưu</button>
+</form>
